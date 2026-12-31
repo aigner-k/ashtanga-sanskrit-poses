@@ -81,6 +81,7 @@ let state = { mode: 'home' };
 
 // ---------------------------------------------------------------- Router
 function setMode(mode) {
+  stopSeqPlayer();
   document.querySelectorAll('nav.modes button').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
   if (mode === 'shuffle' || mode === 'guess') {
     startCardSession(mode, cardFilter);
@@ -93,6 +94,7 @@ function setMode(mode) {
 function render() {
   if (state.mode === 'home') renderHome();
   else if (state.mode === 'explore') renderExplore();
+  else if (state.mode === 'sequence') renderSequence();
   else if (state.mode === 'exam-setup') renderExamSetup();
   else if (state.mode === 'exam-run') renderExamRun();
   else if (state.mode === 'exam-results') renderExamResults();
@@ -140,6 +142,11 @@ function renderHome() {
         <h3>Prüfungsmodus</h3>
         <p>Multiple-Choice-Fragen zu Bild, Name und Übersetzung. Schwache Posen kommen häufiger dran.</p>
       </div>
+      <div class="mode-card" id="card-sequence">
+        <div class="icon">🪷</div>
+        <h3>Sequenz-Modus</h3>
+        <p>Eigene Abfolgen aus allen Posen zusammenstellen, speichern und mit Atem-Timer üben.</p>
+      </div>
     </div>
     <div class="progress-overview">
       <h4>Dein Lernfortschritt</h4>
@@ -151,6 +158,7 @@ function renderHome() {
   document.getElementById('card-shuffle').onclick = () => setMode('shuffle');
   document.getElementById('card-guess').onclick = () => setMode('guess');
   document.getElementById('card-exam').onclick = () => setMode('exam-setup');
+  document.getElementById('card-sequence').onclick = () => setMode('sequence');
 }
 
 // ---------------------------------------------------------------- Explore

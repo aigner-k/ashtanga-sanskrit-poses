@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ashtanga-poses-v3';
+const CACHE_NAME = 'ashtanga-poses-v4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const APP_SHELL = [
   './css/style.css',
   './js/data.js',
   './js/figures.js',
+  './js/sequence.js',
   './js/app.js',
   './icons/icon-192.png',
   './icons/icon-512.png',

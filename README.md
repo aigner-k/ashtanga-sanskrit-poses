@@ -14,6 +14,7 @@ Zu jeder der 56 Posen gibt es:
 - **Shuffle-Modus**: Gemischte Lernkärtchen im Tinder-Stil (Hochformat, ein Kärtchen nach dem anderen). Jede Karte zeigt schon alle Infos; nach rechts wischen (oder ✓ tippen) markiert „kenn ich schon“, nach links (oder ✗) „muss ich noch üben“. Funktioniert per Touch-Swipe, Maus-Drag, den ✗/✓-Buttons oder den Pfeiltasten.
 - **Erraten-Modus**: Zeigt Bild + englische/deutsche Übersetzung, der Sanskrit-Name ist verdeckt. Erst im Kopf raten, dann auf die Karte tippen (oder Leertaste) zum Aufdecken — danach genauso nach links/rechts bewerten wie im Shuffle-Modus.
 - **Prüfungsmodus**: Multiple-Choice-Quiz mit vier Fragetypen (Bild→Name, Name→Bild, Name→Übersetzung, Übersetzung→Name), konfigurierbarer Fragenanzahl und Themenfilter.
+- **Sequenz-Modus**: Eigene Abfolgen aus allen Posen zusammenstellen — leer oder aus einer Vorlage (Sonnengrüße, Kurze Praxis, Halbe/Volle Primary Series). Atemzüge und Durchgänge pro Pose, Atemtempo und Übergangszeit sind einstellbar, die Gesamtdauer wird laufend berechnet. „Üben“ führt mit Atem-Timer und Sanskrit-Ansage durch die Sequenz. Mehrere Sequenzen werden lokal im Browser gespeichert (`localStorage`).
 
 Shuffle-, Erraten- und Prüfungsmodus lassen sich zusätzlich nach Serienabschnitt filtern. Alle drei speisen denselben Lernfortschritt (`localStorage`): Posen, die noch nicht sicher sitzen, kommen in jedem Modus häufiger dran.
 
@@ -59,6 +60,7 @@ Der **Prüfungsmodus zeigt bewusst nie ein Foto**, auch wenn eines hinterlegt is
 - `js/data.js` — Posen-Datenbank
 - `js/figures.js` — SVG-Piktogramme
 - `js/app.js` — App-Logik (Routing, Explore-Modus, Prüfungsmodus, Fortschritt via `localStorage`, PWA-Installationsbanner)
+- `js/sequence.js` — Sequenz-Modus (Builder, Vorlagen, Atem-Timer)
 - `manifest.json` — PWA-Manifest (Name, Icons, Standalone-Modus)
 - `service-worker.js` — Offline-Cache des App-Shells
 - `icons/` — App-Icons für Homescreen/Manifest
